@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "If you use psyeeg-bench or cite this benchmark study, please cite it as below."
+title: "psyeeg-bench: A Leakage-Aware, Sensitivity-Calibrated Benchmark for Scalp EEG Prediction of Psychedelic Visual Imagery"
+type: software
+authors:
+  - family-names: Toma
+    given-names: Robeir
+    affiliation: "Independent Researcher"
+    email: "robeir@robeirtoma.com"
+version: 0.1.0
+date-released: 2026-12-17
+doi: 10.5281/zenodo.25340618
+url: "https://psyeeg-bench.vercel.app"
+repository-code: "https://github.com/thegreatLUCY/psyeeg-bench"
+license: MIT

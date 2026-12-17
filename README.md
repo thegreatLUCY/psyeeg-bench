@@ -2,6 +2,7 @@
 
 ### *Scalp EEG Decodes the Psychedelic Timecourse but Adds No Detectable Visual-Imagery Information Beyond Time and Dose*
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25340618.svg)](https://doi.org/10.5281/zenodo.25340618)
 [![Live Visual Publication](https://img.shields.io/badge/Visual%20Publication-psyeeg--bench.vercel.app-0d9488?style=flat-square)](https://psyeeg-bench.vercel.app)
 [![Manuscript](https://img.shields.io/badge/Manuscript-Draft%20(Markdown)-2563eb?style=flat-square)](paper/manuscript_draft.md)
 [![Python](https://img.shields.io/badge/Python-%E2%89%A53.10-3776ab?style=flat-square)](#installation)

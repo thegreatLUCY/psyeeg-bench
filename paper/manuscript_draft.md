@@ -1,9 +1,11 @@
 # Scalp EEG Decodes the Psychedelic Timecourse but Adds No Detectable Visual-Imagery Information Beyond Time and Dose: A Leakage-Aware, Sensitivity-Calibrated Benchmark Across DMT and Psilocybin
 
-**Working Manuscript Draft — For Author Review Prior to Preprint/Submission**
-**Target Venue:** *Imaging Neuroscience* (Primary) / *eNeuro* (Backup)
-**Article Type:** Methods & Benchmark Paper
-**Companion Open-Source Package:** `psyeeg-bench` (`v0.1.0`, MIT License)
+**Robeir Toma**
+*Independent Researcher*
+Correspondence: `robeir@robeirtoma.com`
+**Code & Benchmark Archive (Zenodo DOI):** `10.5281/zenodo.25340618` (`v0.1.0`: `10.5281/zenodo.25340619`)
+**GitHub Repository:** `https://github.com/thegreatLUCY/psyeeg-bench`
+**Interactive Visual Summary:** `https://psyeeg-bench.vercel.app`
 
 ---
 
@@ -77,7 +79,7 @@ In the standalone Arm 3 naturalistic inhaled-DMT cohort (NEMAR `nm001094`, $N = 
 
 ### Finding 3 — Metric Sensitivity and Calibration Are Critical at Typical Lab Sample Sizes (Figure 4)
 Signal-injection simulations (Check A; 200 draws per effect size at $r = 0.00, 0.30, 0.50$ on real DMT features, clearly separated from empirical data) showed why metric choice determines interpretability:
-- **Relative-MAE ($G_{\text{total}}$) and out-of-fold residual $R^2$ had 0.0% power** at $r = 0.30$ and $r = 0.50$ across **both** Astra's Joint Fit and fixed-$\alpha=100$ Stable Two-Stage (FPR at $r = 0.00$ was $0.0\%$), because session-level offsets overwhelm incremental MAE at $N = 18$. Thus, the "0/18" $G_{\text{total}}$ result alone cannot be read as evidence of absence.
+- **Relative-MAE ($G_{\text{total}}$) and out-of-fold residual $R^2$ had 0.0% power** at $r = 0.30$ and $r = 0.50$ across **both** jointly fitted unpenalized-design Ridge and fixed-$\alpha=100$ Stable Two-Stage (FPR at $r = 0.00$ was $0.0\%$), because session-level offsets overwhelm incremental MAE at $N = 18$. Thus, the "0/18" $G_{\text{total}}$ result alone cannot be read as evidence of absence.
 - **Within-session residual correlation was well calibrated and well powered:** FPR at $r = 0.00$ was **1.5%–4.5%**, while power reached **73.5%–98.5% at $r = 0.30$** and **100% at $r = 0.50$** across Joint and Stable Two-Stage variants. Because our empirical within-session residual $r$ was $-0.066$ ($[-0.281, +0.150]$), moderate-to-large within-session linear alpha effects ($r \ge 0.30$) are unlikely in this cohort, while $N \approx 60\text{–}100$ is required for 80% power at $r \approx 0.20$.
 - On PsiConnect ($N = 53$), positive controls at true $r = 0.30$ showed **65% bivariate power** but only **3% nested-LOPO incremental Ridge power**.
 
