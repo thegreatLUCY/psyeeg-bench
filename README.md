@@ -17,9 +17,10 @@ A **leakage-aware, sensitivity-calibrated benchmarking toolkit** for evaluating 
 
 Machine learning models trained on scalp EEG frequently report strong tracking of acute psychedelic experiences, yet evaluations rarely control simultaneously for (1) the shared pharmacological timecourse ("the clock"), (2) between-person anatomical/resting-state power offsets, (3) ocular and high-frequency muscle co-variation, and (4) small-sample metric sensitivity.
 
-`psyeeg-bench` evaluates two complementary open human cohorts under strict participant-disjoint validation:
+`psyeeg-bench` extends prior demonstrations of participant-level leakage in translational EEG (Brookshire et al., 2024, *Frontiers in Neuroscience*) to psychedelic neuroscience, evaluating **three open human cohorts (105 analytical participant entries; Arm 1 and Arm 3 share investigators and participant independence across them is unconfirmed)** under strict participant-disjoint validation:
 - **Arm 1 — Time-Resolved DMT** (Zenodo `23111171`, CC BY 4.0): $N = 18$ participants, 31 audited sessions (1,240 thirty-second bins; 13 paired 20/40 mg visits) after excluding 2 sessions with 140–220 s clock discontinuities (`s05_ses1`, `s07_ses2`) and 3 unverified auxiliary-label sessions (`s01–s03_ses1`).
 - **Arm 2 — Session-Level Psilocybin** (PsiConnect, OpenNeuro `ds006110`, CC0): $N = 53$ participants with paired drug-free (`ses-01`) and acute 19 mg psilocybin (`ses-02`) eyes-closed `Resting_state` EEG (excluding eyes-open `Video`), predicting frozen 11D-ASC Complex Imagery (`ASC11_COMPLEX`) from one feature vector per participant.
+- **Arm 3 — Naturalistic Inhaled DMT** (NEMAR `nm001094` / Zenodo `3992359`, CC BY 4.0): $N = 34$ paired DMT and eyes-closed rest participants (24-ch BioSemi 500 Hz; `EOGChannelCount == 0`, so EEG-only + `T7`/`T8` 70–110 Hz EMG proxy, not EOG-controlled), predicting frozen `5D_ComplexImagery` strictly standalone.
 
 ![Figure 1 — Two-arm leakage-aware benchmark architecture](paper/figures/fig1_benchmark_design.png)
 
@@ -70,6 +71,7 @@ Signal-injection simulations on the real DMT feature matrices ($N = 18$, 200 Mon
 | **PsiConnect E4** ($N = 53$, `Resting_state`) | `ASC11_COMPLEX` ($\alpha = 0.663$, $\sqrt{\alpha} = 0.815$) | $\Delta\text{alpha}$ $r = +0.017$ ($p = 0.904$) | 90% TOST CI `[-0.212, +0.245]` | **Excludes $\|r\| \ge 0.40$** (TOST $p = 0.002$) |
 | **PsiConnect E4** ($N = 53$, `Resting_state`) | `ASC11_COMPLEX` | $\Delta\text{slope}$ $r = +0.178$ ($p = 0.203$) | 90% TOST CI `[-0.053, +0.391]` | Excludes $\|r\| \ge 0.40$ (TOST $p = 0.042$) |
 | **PsiConnect E4** ($N = 54$, `Music` / `Meditation`) | `ASC11_COMPLEX` | $\Delta\text{alpha}$ $r = +0.072$ / $-0.006$ | — | Both exclude $\|r\| \ge 0.40$ |
+| **Arm 3 — Inhaled DMT** (`nm001094`, $N = 34$, no EOG) | `5D_ComplexImagery` | State `DMT vs. Rest` **$\text{AUC} = 0.858$** (`[0.782, 0.928]`); $\Delta\text{alpha}$ $r = -0.033$ ($p = 0.854$) | Fisher-$z$ TOST $p = 0.015$, 90% CI `[-0.317, +0.257]` | Excludes $\|r\| \ge 0.40$ for $\Delta\alpha$; $\Delta\text{PE}$ ($r = -0.286$, $p = 0.101$) & $\Delta\text{slope}$ ($r = +0.227$) inconclusive; LOPO Ridge $G = -2.75\%$ (8% power at $r = 0.30$) |
 
 ![Figure 2 — Target consistency diagnostics and PsiConnect exclusion bounds](paper/figures/fig2_target_consistency.png)
 
@@ -167,6 +169,8 @@ This repository contains **code, configurations, aggregate results, and document
 
 - **DMT Dataset (Arm 1):** Open Multimodal DMT Dataset, Zenodo record [`23111171`](https://doi.org/10.5281/zenodo.23111171) (CC BY 4.0; NEMAR `nm001091`).
 - **PsiConnect Dataset (Arm 2):** OpenNeuro [`ds006110`](https://doi.org/10.18112/openneuro.ds006110.v1.2.2) v1.2.2 (CC0). Please cite Novelli et al. (2026, *Scientific Data*) and Stoliker et al. (2026, *Nature*) per the dataset README.
+- **Inhaled DMT in Natural Settings (Arm 3):** NEMAR [`nm001094`](https://nemar.org/dataset/nm001094) v1.0.0 / Zenodo [`3992359`](https://doi.org/10.5281/zenodo.3992359) (CC BY 4.0). Shares investigators with Arm 1; participant independence across the two DMT releases is unconfirmed.
+- **Methodological foundation:** Brookshire et al. (2024), *Data leakage in deep learning studies of translational EEG*, *Frontiers in Neuroscience*, 18, 1373515 (`10.3389/fnins.2024.1373515`).
 
 ---
 
