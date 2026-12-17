@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "psyeeg-bench"
+version = "0.1.0"
+description = "Leakage-aware, sensitivity-calibrated benchmark for scalp EEG prediction of psychedelic experience beyond clock and dose"
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "psyeeg-bench contributors" }]
+requires-python = ">=3.10"
+dependencies = [
+    "numpy",
+    "scipy",
+    "scikit-learn",
+    "mne",
+    "pyyaml",
+]
+
+[project.optional-dependencies]
+test = ["pytest"]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["psyeeg_bench*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

@@ -1,0 +1,84 @@
+dmt_arm1:
+  dataset: Open Multimodal DMT Dataset (Zenodo 23111171, CC BY 4.0)
+  buffer_overflow_recordings_excluded:
+  - s05_ses1
+  - s07_ses2
+  buffer_overflow_rule: Any DMT session whose .vmrk contains 'Buffer Overflow' is
+    excluded from all primary and sensitivity analyses (S05 Session 1, S07 Session
+    2).
+  aux_ocular_sessions:
+  - s01_ses1
+  - s02_ses1
+  - s03_ses1
+  aux_sessions_excluded_primary:
+  - s01_ses1
+  - s02_ses1
+  - s03_ses1
+  aux_exclusion_reason: aux channels 34/35 did not pass the named-eye ocular-verification
+    p10 guardrail
+  primary_sessions:
+  - s01_ses2
+  - s02_ses2
+  - s03_ses2
+  - s04_ses1
+  - s04_ses2
+  - s05_ses2
+  - s06_ses1
+  - s06_ses2
+  - s07_ses1
+  - s08_ses1
+  - s08_ses2
+  - s09_ses1
+  - s09_ses2
+  - s10_ses1
+  - s10_ses2
+  - s11_ses1
+  - s11_ses2
+  - s13_ses1
+  - s13_ses2
+  - s15_ses1
+  - s15_ses2
+  - s16_ses1
+  - s16_ses2
+  - s17_ses1
+  - s17_ses2
+  - s18_ses1
+  - s18_ses2
+  - s19_ses1
+  - s19_ses2
+  - s20_ses1
+  - s20_ses2
+  primary_n_sessions: 31
+  primary_n_participants: 18
+  primary_n_rows: 1240
+  reposo_overflow_flagged_sessions:
+  - s06_ses1
+  - s07_ses1
+  - s18_ses1
+  - s20_ses2
+  reposo_overflow_rule: Reposo features use only complete 30-s bins ending before
+    the first Buffer Overflow marker; all 31 matched same-visit Reposo recordings
+    exist (Reposo_1 for Session 1, Reposo_2 for Session 2).
+psi_connect_arm2:
+  dataset: PsiConnect OpenNeuro ds006110 v1.2.2 (CC0)
+  included_frozen_outcome_n: 57
+  video_segment_excluded: true
+  resting_state_primary_n: 53
+  resting_state_missing_participants:
+  - sub-PC001
+  - sub-PC011
+  - sub-PC202
+  - sub-PC203
+  first_music_n: 54
+  first_music_missing_participants:
+  - sub-PC011
+  - sub-PC202
+  - sub-PC203
+  guided_meditation_n: 54
+  guided_meditation_missing_participants:
+  - sub-PC011
+  - sub-PC202
+  - sub-PC203
+  resting_state_selection_rule: "events.tsv same-condition onset pairs with duration\
+    \ within \xB110s of canonical block length (300s); no tolerance match = unavailable\
+    \ for that session/segment."

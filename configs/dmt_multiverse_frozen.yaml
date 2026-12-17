@@ -1,0 +1,86 @@
+name: dmt_multiverse_frozen
+version: '1.0'
+provenance: Arm 1 DMT multiverse, frozen before E5 feature extraction/model fitting
+  (E5 grid freeze timestamp 2026-12-17T13:09:12Z)
+frozen_before_execution: true
+target: Complex Visual Imagery (TET column index 4), 31 clean DMT sessions x 40 30-s
+  bins = 1,240 rows
+n_participants: 18
+n_sessions: 31
+n_rows: 1240
+seed: 20261217
+bootstrap_draws: 5000
+n_cells: 72
+evaluation_regimes:
+  random_bin_leaky: 5-fold KFold(shuffle=True, seed=20261217) over all 1,240 30-s
+    bins (deliberately leaky)
+  within_subject_temporal: 5 contiguous temporal blocks per session (bins 0-7, 8-15,
+    16-23, 24-31, 32-39; 4 min each); each fold holds out one block in every session
+    (same participants/sessions in train and test)
+  lopo_no_m0: strict Leave-One-Participant-Out (18 folds) predicting Complex Visual
+    Imagery directly from features (no M0 clock+dose baseline)
+  lopo_with_m0: 'strict Leave-One-Participant-Out two-stage: Stage 1 unpenalized cubic
+    B-spline time x dose + visit order + spline x dose fitted inside training folds;
+    Stage 2 model on Stage-1 residuals; incremental gain G over M0'
+normalizations:
+  raw: DMT 30-s bin features as extracted
+  reposo_diff: DMT bin feature minus same-session Reposo mean feature (difference)
+feature_sets:
+  3_scalars:
+    features: posterior alpha 8-12 Hz log power, permutation entropy (m=3,tau=1,1-35
+      Hz), 1/f aperiodic slope (2-30 Hz excl 7-14 Hz)
+    pca: 0
+  band_x_channel_pca:
+    features: log10 Welch power in delta(1-4), theta(4-8), alpha(8-12), beta(12-30),
+      low-gamma(30-45) Hz across 28 scalp channels = 140 features; in-fold PCA top
+      10
+    pca: 10
+  wpli_connectivity:
+    features: alpha-band (8-12 Hz) wPLI across 49 posterior-frontal pairs (O1/O2/P3/P4/Pz/P7/P8
+      x Fp1/Fp2/F3/F4/F7/F8/Fz); in-fold PCA top 5
+    pca: 5
+models:
+  Ridge:
+    alpha_grid:
+    - 0.01
+    - 0.023357214690901226
+    - 0.0545559478116852
+    - 0.12742749857031335
+    - 0.29763514416313175
+    - 0.6951927961775606
+    - 1.623776739188721
+    - 3.79269019073225
+    - 8.858667904100823
+    - 20.69138081114788
+    - 48.32930238571752
+    - 112.88378916846884
+    - 263.6650898730355
+    - 615.8482110660254
+    - 1438.449888287663
+    - 3359.818286283781
+    - 7847.5997035146065
+    - 18329.807108324338
+    - 42813.32398719387
+    - 100000.0
+    tuning: inner 5-fold CV (grouped by participant for LOPO regimes; KFold shuffle
+      otherwise), MAE; StandardScaler (+PCA per feature set) inside folds
+  PLS:
+    n_components_grid:
+    - 1
+    - 2
+    - 3
+    - 4
+    - 5
+    tuning: inner 5-fold CV MAE; StandardScaler (+PCA per feature set) inside folds
+  XGBoost:
+    n_estimators: 100
+    max_depth: 2
+    learning_rate: 0.05
+    subsample: 0.8
+    colsample_bytree: 0.8
+    reg_lambda: 1.0
+    random_state: 20261217
+    tree_method: hist
+    n_jobs: 4
+    verbosity: 0
+    device: cpu
