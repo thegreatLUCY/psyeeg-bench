@@ -3,14 +3,14 @@
 ### *Scalp EEG Decodes the Psychedelic Timecourse but Adds No Detectable Visual-Imagery Information Beyond Time and Dose*
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25340618.svg)](https://doi.org/10.5281/zenodo.25340618)
-[![Live Visual Publication](https://img.shields.io/badge/Visual%20Publication-psyeeg--bench.vercel.app-0d9488?style=flat-square)](https://psyeeg-bench.vercel.app)
+[![Live Visual Publication](https://img.shields.io/badge/Visual%20Publication-psyeeg.robeirtoma.com-0d9488?style=flat-square)](https://psyeeg.robeirtoma.com)
 [![Manuscript](https://img.shields.io/badge/Manuscript-Draft%20(Markdown)-2563eb?style=flat-square)](paper/manuscript_draft.md)
 [![Python](https://img.shields.io/badge/Python-%E2%89%A53.10-3776ab?style=flat-square)](#installation)
 [![License: MIT](https://img.shields.io/badge/License-MIT-4b5563?style=flat-square)](#license)
 
 A **leakage-aware, sensitivity-calibrated benchmarking toolkit** for evaluating out-of-participant scalp EEG prediction of psychedelic subjective experience beyond elapsed time, dose, resting-state offsets, and peripheral physiological signals.
 
-> **Interactive Visual Summary & Animated Figures:** [https://psyeeg-bench.vercel.app](https://psyeeg-bench.vercel.app)
+> **Interactive Visual Summary & Animated Figures:** [https://psyeeg.robeirtoma.com](https://psyeeg.robeirtoma.com)
 
 ---
 

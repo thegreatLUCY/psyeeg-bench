@@ -5,7 +5,7 @@
 Correspondence: `robeir@robeirtoma.com`
 **Code & Benchmark Archive (Zenodo DOI):** `10.5281/zenodo.25340618` (`v0.1.0`: `10.5281/zenodo.25340619`)
 **GitHub Repository:** `https://github.com/thegreatLUCY/psyeeg-bench`
-**Interactive Visual Summary:** `https://psyeeg-bench.vercel.app`
+**Interactive Visual Summary:** `https://psyeeg.robeirtoma.com`
 
 ---
 
